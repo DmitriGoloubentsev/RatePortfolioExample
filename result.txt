@@ -1,0 +1,139 @@
+============================================================
+  AADC Split Kernel Rate Portfolio Demo
+============================================================
+
+Market data: 15 inputs
+  [0] EUR-OIS Dep 0 = 3.500000%
+  [1] EUR-OIS Dep 1 = 3.600000%
+  [2] EUR-OIS Dep 2 = 3.700000%
+  [3] EUR-OIS Dep 3 = 3.800000%
+  [4] EUR-OIS Dep 4 = 3.900000%
+  [5] EUR-OIS Swap 0 = 4.000000%
+  [6] EUR-OIS Swap 1 = 4.200000%
+  [7] EUR-OIS Swap 2 = 4.400000%
+  [8] EUR-OIS Swap 3 = 4.500000%
+  [9] EUR-OIS Swap 4 = 4.600000%
+  [10] EUR-6M Spread 0 = 0.150000%
+  [11] EUR-6M Spread 1 = 0.200000%
+  [12] EUR-6M Spread 2 = 0.250000%
+  [13] EUR-6M Spread 3 = 0.300000%
+  [14] EUR-6M Spread 4 = 0.350000%
+
+Portfolio: 10 swaps
+  Trade 0: start=1.746971 mat=7.905545 fixed=2.931974%
+  Trade 1: start=2.331095 mat=7.714011 fixed=2.066713%
+  Trade 2: start=1.252205 mat=9.722129 fixed=3.224708%
+  Trade 3: start=2.144688 mat=5.602741 fixed=3.032380%
+  Trade 4: start=1.685904 mat=5.675222 fixed=3.839228%
+  Trade 5: start=0.332530 mat=7.599536 fixed=2.656941%
+  Trade 6: start=0.555834 mat=7.923917 fixed=3.837519%
+  Trade 7: start=0.394421 mat=5.679189 fixed=3.698294%
+  Trade 8: start=1.228858 mat=3.490341 fixed=3.132298%
+  Trade 9: start=2.412030 mat=5.597369 fixed=3.806024%
+
+--- Phase 1: Record trade pricing kernels ---
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 0: 31 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 1: 27 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 2: 41 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 3: 17 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 4: 19 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 5: 38 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 6: 37 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 7: 28 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 8: 11 DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Trade 9: 16 DFs
+
+--- Phase 2: Record curve construction kernel ---
+  Combined: 224 unique DFs
+You are using evaluation version of AADC. Expire date is 20260501
+  Marked 15 market rates as inputs
+  Fitting base curve (EUR-OIS)...
+  Fitted base curve (10 pillars): 4.000000% 4.000000% 4.000000% 4.000000% 4.000000% 4.000000% 4.000000% 4.000000% 4.000000% 4.000000%
+  Fitting spread curve (EUR-6M)...
+  Fitted spread curve (5 pillars): +10.000000bp +10.000000bp +10.000000bp +10.000000bp +10.000000bp
+  Curve kernel recorded.
+
+--- Phase 3: Execute kernels ---
+  Curve kernel forward...
+  Produced 224 DFs. Sample:
+    EUR-OIS t=2.000000 df=0.924521
+    EUR-OIS t=3.000000 df=0.887155
+    EUR-OIS t=4.000000 df=0.850157
+    EUR-OIS t=5.000000 df=0.813608
+    EUR-OIS t=6.000000 df=0.778730
+    EUR-OIS t=7.000000 df=0.744711
+    EUR-6M t=2.246971 df=0.911904
+    EUR-6M t=1.746971 df=0.931685
+    ...
+  Trade kernels forward + reverse...
+  Trade-level market rate sensitivities...
+  Portfolio-level market rate sensitivities...
+
+============================================================
+  Results
+============================================================
+
+Pure C++ curve fit (no AADC):
+  Fitted base curve (10 pillars): 3.494906% 3.583897% 3.666191% 3.746857% 3.825871% 3.923996% 4.125532% 4.338804% 4.451392% 4.580580%
+  Fitted spread curve (5 pillars): +14.426547bp +19.400119bp +24.500595bp +29.905510bp +36.052104bp
+
+Trade NPVs (AADC kernel vs pure C++):
+  Trade  0: AADC=-103386.419916  C++=-103386.419916  diff=0.000000
+  Trade  1: AADC=-113515.466675  C++=-113515.466675  diff=0.000000
+  Trade  2: AADC=-103221.921376  C++=-103221.921376  diff=0.000000
+  Trade  3: AADC= -45189.213881  C++= -45189.213881  diff=0.000000
+  Trade  4: AADC= -29319.937288  C++= -29319.937288  diff=0.000000
+  Trade  5: AADC=-120333.297342  C++=-120333.297342  diff=0.000000
+  Trade  6: AADC= -61245.493744  C++= -61245.493744  diff=0.000000
+  Trade  7: AADC= -46613.620052  C++= -46613.620052  diff=0.000000
+  Trade  8: AADC= -29325.654609  C++= -29325.654609  diff=0.000000
+  Trade  9: AADC= -34869.089842  C++= -34869.089842  diff=0.000000
+  Portfolio NPV = -687020.114726
+
+--- Finite difference validation (pure C++) ---
+
+Trade-level sensitivities (showing non-zero only):
+  Trade  0: EUR-OIS Dep 4=1029361.777937 EUR-OIS Swap 0=501706.617278 EUR-OIS Swap 1=-2351472.034226 ...+5 more  ok
+  Trade  1: EUR-OIS Dep 4=721253.115766 EUR-OIS Swap 0=1052778.051914 EUR-OIS Swap 1=-2382803.602860 ...+5 more  ok
+  Trade  2: EUR-OIS Dep 4=1049583.635141 EUR-OIS Swap 0=173734.628529 EUR-OIS Swap 1=-754417.107960 ...+5 more  ok
+  Trade  3: EUR-OIS Dep 4=847221.217924 EUR-OIS Swap 0=835511.503893 EUR-OIS Swap 1=-3910180.979708 ...+5 more  ok
+  Trade  4: EUR-OIS Dep 4=1038155.568676 EUR-OIS Swap 0=422590.095757 EUR-OIS Swap 1=-4160297.717116 ...+5 more  ok
+  Trade  5: EUR-OIS Dep 3=10535.249515 EUR-OIS Dep 4=340243.669515 EUR-OIS Swap 0=96544.647381 ...+6 more  ok
+  Trade  6: EUR-OIS Dep 4=561201.846886 EUR-OIS Swap 0=48142.201529 EUR-OIS Swap 1=-2891005.986306 ...+5 more  ok
+  Trade  7: EUR-OIS Dep 3=7117.637681 EUR-OIS Dep 4=392972.924833 EUR-OIS Swap 0=44067.794167 ...+6 more  ok
+  Trade  8: EUR-OIS Dep 4=1045685.498444 EUR-OIS Swap 0=-1597815.526664 EUR-OIS Swap 1=-1161370.448963 ...+3 more  ok
+  Trade  9: EUR-OIS Dep 4=651571.228507 EUR-OIS Swap 0=1103281.725938 EUR-OIS Swap 1=-3711562.898046 ...+5 more  ok
+
+Portfolio sensitivities:
+             Market Input    AADC Adjoint     Finite Diff        Diff
+---------------------------------------------------------------------
+            EUR-OIS Dep 0        0.000000        0.000065    0.000065
+            EUR-OIS Dep 1        0.000000        0.000000    0.000000
+            EUR-OIS Dep 2        0.000000        0.000000    0.000000
+            EUR-OIS Dep 3    17652.887196    17652.887157    0.000039
+            EUR-OIS Dep 4  7677250.483629  7677250.483955    0.000326
+           EUR-OIS Swap 0  2680541.739723  2680541.738762    0.000961
+           EUR-OIS Swap 1-28530776.883188-28530776.885099    0.001911
+           EUR-OIS Swap 2-19773022.218619-19773022.227179    0.008560
+           EUR-OIS Swap 3       -0.000000       -0.000004    0.000004
+           EUR-OIS Swap 4       -0.000000       -0.000016    0.000016
+          EUR-6M Spread 0  7660616.376191  7660616.376653    0.000462
+          EUR-6M Spread 1  3310971.160064  3310971.159999    0.000065
+          EUR-6M Spread 2-31383073.938239-31383073.955279    0.017040
+          EUR-6M Spread 3-20472595.075826-20472595.110034    0.034208
+          EUR-6M Spread 4       -0.000000       -0.000013    0.000013
+
+Sum-of-trades vs portfolio:
+  All match.
+
+All sensitivities match.
